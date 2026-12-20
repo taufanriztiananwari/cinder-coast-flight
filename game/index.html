@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Coast Flight — dawn ring run over a volcanic archipelago</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+  <!-- Title / help / pause / end overlay; the live coast flies behind it -->
+  <div id="overlay">
+    <div id="overlay-card">
+      <div id="overlay-kicker">EMBERFIELD AERO CLUB · DAWN PATROL</div>
+      <h1 id="overlay-title">CINDER COAST<br>FLIGHT</h1>
+      <p id="overlay-sub">Thread the golden rings over a volcanic archipelago at
+      sunrise, mind your fuel and the crosswind, then grease the landing on
+      <b>Emberfield RWY 09</b>. Chase view or cockpit — your call, pilot.</p>
+      <div id="level-row">
+        <button class="level-btn selected" data-level="0">✈ Sortie 1<br><small>Harbour Circuit · 6 rings</small></button>
+        <button class="level-btn" data-level="1">🌋 Sortie 2<br><small>Cinder Shoulder · 8 rings</small></button>
+        <button class="level-btn" data-level="2">🌅 Sortie 3<br><small>Dusk Grand Tour · 10 rings</small></button>
+      </div>
+      <button id="start-btn">▶ &nbsp;TAKE OFF</button>
+      <div id="end-stats"></div>
+      <p id="overlay-keys">
+        <b>← → / A D</b> bank &amp; turn · <b>↑ ↓ / W S</b> pitch ·
+        <b>Shift / Ctrl</b> or <b>wheel</b> throttle · <b>mouse</b> also flies<br>
+        <b>C</b> cockpit · <b>G</b> gear · <b>F</b> flaps · <b>B</b> brake ·
+        <b>P</b> pause · <b>H</b> help · <b>M</b> sound · <b>R</b> restart
+      </p>
+    </div>
+  </div>
+
+  <div id="corner-buttons">
+    <button id="camera-btn" title="Chase / cockpit view (C)">🎥</button>
+    <button id="mute-btn" title="Sound on/off (M)">🔊</button>
+    <button id="help-btn" title="How to fly (H)">?</button>
+  </div>
+</div>
+
+<script src="js/world.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/render3d.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
