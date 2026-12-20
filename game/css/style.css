@@ -1,0 +1,88 @@
+/* style.css — page shell and overlay panels for Cinder Coast Flight.
+   The 3D coast and every instrument are canvas-drawn; CSS only frames the
+   stage and styles the title / help / pause / debrief cards. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #0d1430; overflow: hidden; }
+body {
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #eaf6ff;
+}
+#stage { position: relative; width: 100vw; height: 100vh; }
+#game-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  display: block; cursor: crosshair;
+}
+
+/* Overlay card sits left on the title screen so the aircraft, runway and
+   first ring stay in frame; centred for pause / help / debrief. */
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: flex-start; padding-left: 4vw;
+  background: linear-gradient(90deg, rgba(8,12,30,0.55), rgba(8,12,30,0) 62%);
+  transition: opacity 0.25s ease;
+}
+#overlay.centred {
+  justify-content: center; padding-left: 0;
+  background: rgba(8,12,30,0.45);
+}
+#overlay.hidden { opacity: 0; pointer-events: none; }
+#overlay-card {
+  width: min(470px, 92vw);
+  background: rgba(13,22,44,0.88);
+  border: 1px solid rgba(255,196,64,0.45);
+  border-radius: 18px;
+  padding: 26px 30px 22px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+  backdrop-filter: blur(3px);
+}
+#overlay-kicker {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.22em;
+  color: #ffc440; margin-bottom: 8px;
+}
+#overlay-title {
+  font-size: 46px; line-height: 1.02; font-weight: 900; letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #fff3cf, #ffb84d 58%, #ff7a4d);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 2px 18px rgba(255,150,80,0.0);
+}
+#overlay-sub { margin: 13px 0 16px; font-size: 15px; line-height: 1.5; color: #d7e9f7; }
+#overlay-sub b { color: #ffc440; }
+
+#level-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.level-btn {
+  flex: 1; padding: 10px 4px; border-radius: 12px; cursor: pointer;
+  background: rgba(255,255,255,0.06); color: #eaf6ff;
+  border: 1px solid rgba(140,210,255,0.35);
+  font: 700 13px/1.35 system-ui, sans-serif;
+}
+.level-btn small { font-weight: 500; color: #9fc6e2; font-size: 11px; }
+.level-btn:hover { background: rgba(255,196,64,0.16); }
+.level-btn.selected {
+  background: rgba(255,196,64,0.24); border-color: #ffc440; color: #fff3cf;
+}
+#start-btn {
+  width: 100%; padding: 14px; border: 0; border-radius: 12px; cursor: pointer;
+  font: 900 18px system-ui, sans-serif; letter-spacing: 0.06em; color: #2a1503;
+  background: linear-gradient(180deg, #ffd76a, #ff9a3d);
+  box-shadow: 0 8px 22px rgba(255,154,61,0.45);
+}
+#start-btn:hover { filter: brightness(1.07); }
+#overlay-keys {
+  margin-top: 15px; font-size: 12.5px; line-height: 1.65; color: #a9cbe4;
+  text-align: center;
+}
+#overlay-keys b { color: #eaf6ff; }
+#end-stats { margin: 4px 0 12px; font-size: 15px; line-height: 1.65; color: #d7e9f7; }
+#end-stats:empty { display: none; }
+#end-stats .big { font-size: 30px; font-weight: 900; color: #fff3cf; }
+#end-stats b { color: #ffc440; }
+
+#corner-buttons {
+  position: absolute; right: 14px; top: 52px; display: flex; gap: 8px;
+}
+#corner-buttons button {
+  width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+  background: rgba(10,18,34,0.66); color: #eaf6ff; font-size: 18px;
+  border: 1px solid rgba(140,210,255,0.4);
+}
+#corner-buttons button:hover { background: rgba(255,196,64,0.3); }
